@@ -1,0 +1,88 @@
+/* Color Scheme */
+:root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --bg-hover: #252541;
+            --accent-blue: #00e5ff;
+            --accent-purple: #a855f7;
+            --accent-green: #10ffaa;
+            --accent-orange: #ff9500;
+            --accent-pink: #ff006e;
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --success: #22c55e;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: none;
+    border-radius: 8px;
+}
+
+.card-header {
+    background-color: var(--bg-dark);
+    border-bottom: none;
+    font-weight: bold;
+}
+
+.bg-hover {
+    background-color: var(--bg-hover);
+    border-radius: 8px;
+}
+
+.text-accent-blue { color: var(--accent-blue); }
+.text-accent-purple { color: var(--accent-purple); }
+.text-accent-green { color: var(--accent-green); }
+.text-accent-orange { color: var(--accent-orange); }
+.text-secondary { color: var(--text-secondary); }
+.text-success { color: var(--success); }
+.text-error { color: var(--error); }
+
+.btn-accent-purple {
+    background-color: var(--accent-purple);
+    color: var(--text-primary);
+    border: none;
+}
+.btn-accent-purple:hover {
+    background-color: var(--accent-blue);
+}
+
+.btn-accent-orange {
+    background-color: var(--accent-orange);
+    color: var(--text-primary);
+    border: none;
+}
+.btn-accent-orange:hover {
+    background-color: var(--accent-green);
+}
+
+.form-control, .form-range {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border: none;
+}
+
+.form-range::-webkit-slider-thumb {
+    background: var(--accent-purple);
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--accent-purple);
+}
+
+.progress-bar.bg-accent-purple {
+    background-color: var(--accent-purple);
+}
+
+#console {
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+}

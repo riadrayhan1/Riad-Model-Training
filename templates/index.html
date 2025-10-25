@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Training Studio Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --bg-hover: #252541;
+            --accent-blue: #00e5ff;
+            --accent-purple: #a855f7;
+            --accent-green: #10ffaa;
+            --accent-orange: #ff9500;
+            --accent-pink: #ff006e;
+            --text-primary: #ffffff;
+            --text-secondary: #e5e7eb;
+            --success: #22c55e;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: #ffffff;
+        }
+
+        .header p {
+            color: #ffffff;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 2px solid rgba(168, 85, 247, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .card:hover {
+            border-color: var(--accent-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 14px 14px 0 0 !important;
+            padding: 1rem 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            color: #ffffff;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .btn-custom {
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-custom:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            color: white;
+        }
+
+        .btn-train {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+            color: white;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-green) 100%);
+            color: white;
+        }
+
+        .btn-custom:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .console {
+            background: #0d1117;
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: 400px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+        }
+
+        .console::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .console::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+            border-radius: 4px;
+        }
+
+        .console::-webkit-scrollbar-thumb {
+            background: var(--accent-purple);
+            border-radius: 4px;
+        }
+
+        .console-line {
+            margin-bottom: 0.3rem;
+            line-height: 1.5;
+        }
+
+        .text-info { color: var(--accent-blue); }
+        .text-success { color: var(--success); }
+        .text-error { color: var(--error); }
+        .text-warning { color: var(--warning); }
+        .text-purple { color: var(--accent-purple); }
+
+        .progress {
+            height: 30px;
+            border-radius: 15px;
+            background: var(--bg-hover);
+            border: 2px solid var(--accent-purple);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+            transition: width 0.5s ease;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .progress-bar-animated {
+            animation: progress-animation 1.5s ease-in-out infinite;
+        }
+
+        @keyframes progress-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .form-control, .form-select {
+            background: var(--bg-hover);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            color: var(--text-primary);
+            border-radius: 10px;
+            padding: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: var(--bg-hover);
+            border-color: var(--accent-purple);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.25rem rgba(168, 85, 247, 0.25);
+        }
+
+        .form-label {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .form-range {
+            height: 6px;
+        }
+
+        .form-range::-webkit-slider-thumb {
+            background: var(--accent-purple);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .form-range::-moz-range-thumb {
+            background: var(--accent-purple);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: var(--bg-hover);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .info-box small {
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .info-box .h5 {
+            color: #ffffff;
+        }
+
+        .upload-zone {
+            border: 3px dashed var(--accent-purple);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            background: var(--bg-hover);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-blue);
+            background: var(--bg-card);
+            transform: scale(1.02);
+        }
+
+        .upload-zone i {
+            font-size: 3rem;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+        }
+
+        .upload-zone h5 {
+            color: #ffffff;
+        }
+
+        .upload-zone p {
+            color: var(--text-secondary);
+        }
+
+        .badge-custom {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .dataset-info {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(0, 229, 255, 0.1) 100%);
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .dataset-info h6 {
+            color: #ffffff;
+        }
+
+        .dataset-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            color: #ffffff;
+        }
+
+        .dataset-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .dataset-info-item strong {
+            color: #ffffff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 2px solid rgba(168, 85, 247, 0.2);
+            margin-top: 3rem;
+        }
+
+        #time-text {
+            color: #ffffff !important;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1><i class="fas fa-robot"></i> AI MODEL TRAINING STUDIO PRO</h1>
+        <p class="mb-0">Professional Deep Learning • Automated ZIP/RAR Processing • TFLite Export</p>
+    </div>
+
+    <div class="container-fluid px-4 py-4">
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-images" style="color: var(--accent-blue);"></i></div>
+                    <div class="stat-label">Dataset</div>
+                    <div class="stat-value" id="dataset-size" style="color: var(--accent-blue);">0 images</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tags" style="color: var(--accent-purple);"></i></div>
+                    <div class="stat-label">Classes</div>
+                    <div class="stat-value" id="classes-count" style="color: var(--accent-purple);">0 labels</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt" style="color: var(--accent-green);"></i></div>
+                    <div class="stat-label">Status</div>
+                    <div class="stat-value" id="status" style="color: var(--accent-green);">Ready</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullseye" style="color: var(--accent-orange);"></i></div>
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" id="accuracy" style="color: var(--accent-orange);">0.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column -->
+            <div class="col-lg-6">
+                <!-- Dataset Upload -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-upload-alt"></i> DATASET UPLOAD
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-zone" onclick="document.getElementById('dataset-upload').click()">
+                            <i class="fas fa-file-archive"></i>
+                            <h5>Drop ZIP/RAR file here or click to upload</h5>
+                            <p class="text-secondary mb-0">Supported: .zip, .rar (Max 20GB)</p>
+                        </div>
+                        <input type="file" id="dataset-upload" class="d-none" accept=".zip,.rar">
+                        
+                        <div id="dataset-info" class="dataset-info d-none mt-3">
+                            <h6 class="mb-3"><i class="fas fa-info-circle"></i> Dataset Information</h6>
+                            <div class="dataset-info-item">
+                                <span>Total Images:</span>
+                                <strong id="info-images">-</strong>
+                            </div>
+                            <div class="dataset-info-item">
+                                <span>Classes:</span>
+                                <strong id="info-classes">-</strong>
+                            </div>
+                            <div class="dataset-info-item">
+                                <span>Status:</span>
+                                <span class="badge bg-success">Loaded</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Labels -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-tags"></i> AUTO-DETECTED LABELS
+                    </div>
+                    <div class="card-body">
+                        <textarea id="labels" class="form-control" rows="4" readonly 
+                                  placeholder="Labels will be automatically detected from your dataset..."></textarea>
+                        <small class="text-secondary mt-2 d-block">
+                            <i class="fas fa-info-circle"></i> Labels are automatically extracted from folder names
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Training Parameters -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cog"></i> TRAINING PARAMETERS
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-signature"></i> Model Name
+                            </label>
+                            <input type="text" id="model-name" class="form-control" value="my_model" 
+                                   placeholder="Enter model name">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-redo"></i> Training Epochs: <span id="epochs-value" class="text-info">25</span>
+                            </label>
+                            <input type="range" id="epochs" class="form-range" min="5" max="100" value="25">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-boxes"></i> Batch Size: <span id="batch-size-value" class="text-info">32</span>
+                            </label>
+                            <input type="range" id="batch-size" class="form-range" min="8" max="128" step="8" value="32">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-image"></i> Image Size: <span id="image-size-value" class="text-info">224</span>px
+                            </label>
+                            <input type="range" id="image-size" class="form-range" min="128" max="512" step="32" value="224">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-graduation-cap"></i> Learning Rate: <span id="learning-rate-value" class="text-info">0.0010</span>
+                            </label>
+                            <input type="range" id="learning-rate" class="form-range" min="0.0001" max="0.01" step="0.0001" value="0.001">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6">
+                <!-- Training Progress -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i> TRAINING PROGRESS
+                    </div>
+                    <div class="card-body">
+                        <label class="form-label">Overall Progress:</label>
+                        <div class="progress mb-3">
+                            <div id="overall-progress" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                        </div>
+
+                        <label class="form-label mt-3">Current Epoch:</label>
+                        <div class="progress mb-3">
+                            <div id="epoch-progress" class="progress-bar progress-bar-striped" role="progressbar" style="width: 100%">
+                                <span id="epoch-text">Epoch 0/0</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <h5 id="time-text">
+                                <i class="fas fa-clock"></i> Estimated Time: --:--:--
+                            </h5>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="info-box text-center">
+                                    <small>Loss</small>
+                                    <div id="loss-value" class="h5 mb-0">--</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="info-box text-center">
+                                    <small>Val Accuracy</small>
+                                    <div id="val-acc-value" class="h5 mb-0">--</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col text-center">
+                <button id="train-button" class="btn btn-custom btn-train btn-lg mx-2">
+                    <i class="fas fa-rocket"></i> START TRAINING
+                </button>
+                <button id="download-button" class="btn btn-custom btn-download btn-lg mx-2" disabled>
+                    <i class="fas fa-download"></i> DOWNLOAD MODEL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        let datasetPath = '';
+        let tempDir = '';
+        let modelName = 'my_model';
+
+        // Initialize console
+        function addConsoleMessage(message, type = 'info') {
+            const console = document.getElementById('console');
+            const line = document.createElement('div');
+            line.className = `console-line text-${type}`;
+            const timestamp = new Date().toLocaleTimeString();
+            line.textContent = `[${timestamp}] ${message}`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        // Update slider values
+        document.getElementById('epochs').addEventListener('input', (e) => {
+            document.getElementById('epochs-value').textContent = e.target.value;
+        });
+
+        document.getElementById('batch-size').addEventListener('input', (e) => {
+            document.getElementById('batch-size-value').textContent = e.target.value;
+        });
+
+        document.getElementById('image-size').addEventListener('input', (e) => {
+            document.getElementById('image-size-value').textContent = e.target.value;
+        });
+
+        document.getElementById('learning-rate').addEventListener('input', (e) => {
+            document.getElementById('learning-rate-value').textContent = parseFloat(e.target.value).toFixed(4);
+        });
+
+        // Handle dataset upload
+        document.getElementById('dataset-upload').addEventListener('change', async (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.name.toLowerCase().endsWith('.zip') && !file.name.toLowerCase().endsWith('.rar')) {
+                alert('Please upload a ZIP or RAR file!');
+                return;
+            }
+
+            document.getElementById('status').textContent = 'Uploading...';
+
+            const formData = new FormData();
+            formData.append('dataset', file);
+
+            try {
+                const response = await fetch('/upload_dataset', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert(data.error);
+                    document.getElementById('status').textContent = 'Ready';
+                    return;
+                }
+
+                datasetPath = data.dataset_path;
+                tempDir = data.temp_dir;
+
+                // Update stats
+                document.getElementById('dataset-size').textContent = `${data.total_images} images`;
+                document.getElementById('classes-count').textContent = `${data.num_classes} labels`;
+                document.getElementById('labels').value = data.labels.join(', ');
+
+                // Update info panel
+                document.getElementById('info-images').textContent = data.total_images;
+                document.getElementById('info-classes').textContent = data.num_classes;
+                document.getElementById('dataset-info').classList.remove('d-none');
+
+                document.getElementById('status').textContent = 'Ready';
+
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert('Error uploading dataset');
+                document.getElementById('status').textContent = 'Ready';
+            }
+        });
+
+        // Start training
+        document.getElementById('train-button').addEventListener('click', async () => {
+            if (!datasetPath) {
+                alert('Please upload a dataset first!');
+                return;
+            }
+
+            const labels = document.getElementById('labels').value;
+            if (!labels || labels.split(',').length < 2) {
+                alert('Dataset must have at least 2 classes!');
+                return;
+            }
+
+            document.getElementById('train-button').disabled = true;
+            document.getElementById('download-button').disabled = true;
+            document.getElementById('status').textContent = 'Training...';
+            document.getElementById('epoch-progress').classList.add('progress-bar-animated');
+
+            try {
+                const response = await fetch('/start_training', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        dataset_path: datasetPath,
+                        model_name: document.getElementById('model-name').value,
+                        epochs: parseInt(document.getElementById('epochs').value),
+                        batch_size: parseInt(document.getElementById('batch-size').value),
+                        image_size: parseInt(document.getElementById('image-size').value),
+                        learning_rate: parseFloat(document.getElementById('learning-rate').value),
+                        labels: labels
+                    })
+                });
+
+                const data = await response.json();
+                if (data.error) {
+                    alert(data.error);
+                    document.getElementById('train-button').disabled = false;
+                    document.getElementById('status').textContent = 'Ready';
+                    document.getElementById('epoch-progress').classList.remove('progress-bar-animated');
+                }
+            } catch (error) {
+                console.error('Training error:', error);
+                alert('Error starting training');
+                document.getElementById('train-button').disabled = false;
+                document.getElementById('status').textContent = 'Ready';
+                document.getElementById('epoch-progress').classList.remove('progress-bar-animated');
+            }
+        });
+
+        // Download model
+        document.getElementById('download-button').addEventListener('click', () => {
+            const modelName = document.getElementById('model-name').value;
+            window.location.href = `/download/${modelName}`;
+        });
+
+        // WebSocket event handlers
+        socket.on('log_message', (data) => {
+            addConsoleMessage(data.message, data.tag);
+        });
+
+        socket.on('progress_update', (data) => {
+            const progressBar = document.getElementById('overall-progress');
+            progressBar.style.width = `${data.overall}%`;
+            progressBar.textContent = data.text;
+        });
+
+        socket.on('epoch_update', (data) => {
+            document.getElementById('epoch-text').textContent = data.epoch_text;
+            document.getElementById('time-text').innerHTML = `<i class="fas fa-clock"></i> ${data.time}`;
+        });
+
+        socket.on('accuracy_update', (data) => {
+            document.getElementById('accuracy').textContent = data.accuracy;
+            document.getElementById('val-acc-value').textContent = data.accuracy;
+        });
+
+        socket.on('training_complete', (data) => {
+            document.getElementById('epoch-progress').classList.remove('progress-bar-animated');
+            document.getElementById('overall-progress').style.width = '100%';
+            document.getElementById('overall-progress').textContent = '100%';
+            document.getElementById('train-button').disabled = false;
+            document.getElementById('download-button').disabled = false;
+            document.getElementById('status').textContent = 'Completed';
+            document.getElementById('status').style.color = 'var(--success)';
+
+            alert(`🎉 Training Complete!\n\n✅ Model: ${data.model_name}.tflite\n✅ Output: ${data.output_dir}\n✅ Accuracy: ${data.accuracy}\n\nClick 'DOWNLOAD MODEL' to save files.`);
+        });
+
+        socket.on('training_failed', () => {
+            document.getElementById('epoch-progress').classList.remove('progress-bar-animated');
+            document.getElementById('train-button').disabled = false;
+            document.getElementById('status').textContent = 'Failed';
+            document.getElementById('status').style.color = 'var(--error)';
+            alert('❌ Training Failed! Check the console for details.');
+        });
+    </script>
+</body>
+</html>
